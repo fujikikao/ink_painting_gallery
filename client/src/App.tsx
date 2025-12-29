@@ -11,6 +11,7 @@ import FlowersPage from "./pages/FlowersPage";
 import BirdsPage from "./pages/BirdsPage";
 import AnimalsPage from "./pages/AnimalsPage";
 import FiguresPage from "./pages/FiguresPage";
+import CalligraphyPage from "./pages/CalligraphyPage";
 
 
 function Router() {
@@ -22,6 +23,7 @@ function Router() {
       <Route path={"/birds"} component={BirdsPage} />
       <Route path={"/animals"} component={AnimalsPage} />
       <Route path={"/figures"} component={FiguresPage} />
+      <Route path={"/calligraphy"} component={CalligraphyPage} />
       <Route path={"/:slug"} component={CategoryPage} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
