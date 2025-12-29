@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/* Import Google Fonts for classical Chinese aesthetic */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap');
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -43,39 +46,47 @@
 }
 
 :root {
-  --primary: var(--color-blue-700);
-  --primary-foreground: var(--color-blue-50);
-  --sidebar-primary: var(--color-blue-600);
-  --sidebar-primary-foreground: var(--color-blue-50);
-  --chart-1: var(--color-blue-300);
-  --chart-2: var(--color-blue-500);
-  --chart-3: var(--color-blue-600);
-  --chart-4: var(--color-blue-700);
-  --chart-5: var(--color-blue-800);
-  --radius: 0.65rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.235 0.015 65);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.235 0.015 65);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.235 0.015 65);
-  --secondary: oklch(0.98 0.001 286.375);
-  --secondary-foreground: oklch(0.4 0.015 65);
-  --muted: oklch(0.967 0.001 286.375);
-  --muted-foreground: oklch(0.552 0.016 285.938);
-  --accent: oklch(0.967 0.001 286.375);
-  --accent-foreground: oklch(0.141 0.005 285.823);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.92 0.004 286.32);
-  --input: oklch(0.92 0.004 286.32);
-  --ring: oklch(0.623 0.214 259.815);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.235 0.015 65);
-  --sidebar-accent: oklch(0.967 0.001 286.375);
-  --sidebar-accent-foreground: oklch(0.141 0.005 285.823);
-  --sidebar-border: oklch(0.92 0.004 286.32);
-  --sidebar-ring: oklch(0.623 0.214 259.815);
+  /* Ink Painting Gallery - Classical Chinese Aesthetic */
+  /* Primary colors: ink black and gold accents */
+  --primary: #1a1a1a;
+  --primary-foreground: #f5f1eb;
+  --sidebar-primary: #2c2c2c;
+  --sidebar-primary-foreground: #f5f1eb;
+  --chart-1: #d4a574;
+  --chart-2: #8b7355;
+  --chart-3: #2c2c2c;
+  --chart-4: #1a1a1a;
+  --chart-5: #4a4a4a;
+  --radius: 0.25rem;
+  /* Rice paper white background */
+  --background: #f5f1eb;
+  /* Deep ink black for text */
+  --foreground: #2c2c2c;
+  /* Card styling */
+  --card: #ffffff;
+  --card-foreground: #2c2c2c;
+  --popover: #ffffff;
+  --popover-foreground: #2c2c2c;
+  /* Secondary colors: muted grays */
+  --secondary: #e8e4d0;
+  --secondary-foreground: #4a4a4a;
+  --muted: #d9d5c8;
+  --muted-foreground: #6b6b6b;
+  /* Accent: gold for emphasis */
+  --accent: #d4a574;
+  --accent-foreground: #1a1a1a;
+  --destructive: #c41e3a;
+  --destructive-foreground: #ffffff;
+  /* Border styling */
+  --border: #d9d5c8;
+  --input: #f5f1eb;
+  --ring: #d4a574;
+  --sidebar: #f5f1eb;
+  --sidebar-foreground: #2c2c2c;
+  --sidebar-accent: #d4a574;
+  --sidebar-accent-foreground: #1a1a1a;
+  --sidebar-border: #d9d5c8;
+  --sidebar-ring: #d4a574;
 }
 
 .dark {
@@ -119,6 +130,21 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-family: 'Noto Sans SC', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+  h1 {
+    @apply text-4xl;
+  }
+  h2 {
+    @apply text-3xl;
+  }
+  h3 {
+    @apply text-2xl;
   }
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
@@ -134,30 +160,55 @@
 }
 
 @layer components {
-  /**
-   * Custom container utility that centers content and adds responsive padding.
-   *
-   * This overrides Tailwind's default container behavior to:
-   * - Auto-center content (mx-auto)
-   * - Add responsive horizontal padding
-   * - Set max-width for large screens
-   *
-   * Usage: <div className="container">...</div>
-   *
-   * For custom widths, use max-w-* utilities directly:
-   * <div className="max-w-6xl mx-auto px-4">...</div>
-   */
   .container {
     width: 100%;
     margin-left: auto;
     margin-right: auto;
-    padding-left: 1rem; /* 16px - mobile padding */
-    padding-right: 1rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
   }
 
   .flex {
     min-height: 0;
     min-width: 0;
+  }
+
+  .ink-border {
+    @apply border border-foreground/20;
+  }
+
+  .ink-divider {
+    @apply h-px bg-gradient-to-r from-transparent via-foreground/30 to-transparent my-8;
+  }
+
+  .accent-line {
+    @apply h-0.5 bg-accent;
+  }
+
+  .ink-card {
+    @apply bg-card text-card-foreground border border-foreground/10 p-4 md:p-6 transition-all duration-300;
+  }
+
+  .ink-card:hover {
+    @apply border-foreground/30 shadow-lg;
+  }
+
+  .nav-link {
+    @apply relative px-3 py-2 text-foreground transition-colors duration-300 font-medium;
+  }
+
+  .nav-link::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-accent transition-all duration-300;
+  }
+
+  .nav-link:hover::after,
+  .nav-link.active::after {
+    @apply w-full;
+  }
+
+  .ink-wash {
+    background: linear-gradient(135deg, rgba(212, 165, 116, 0.05) 0%, rgba(44, 44, 44, 0.02) 100%);
   }
 
   @media (min-width: 640px) {
