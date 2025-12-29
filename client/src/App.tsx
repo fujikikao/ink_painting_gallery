@@ -9,6 +9,7 @@ import CategoryPage from "./pages/CategoryPage";
 import LandscapePage from "./pages/LandscapePage";
 import FlowersPage from "./pages/FlowersPage";
 import BirdsPage from "./pages/BirdsPage";
+import AnimalsPage from "./pages/AnimalsPage";
 
 
 function Router() {
@@ -18,6 +19,7 @@ function Router() {
       <Route path={"/landscape"} component={LandscapePage} />
       <Route path={"/flowers"} component={FlowersPage} />
       <Route path={"/birds"} component={BirdsPage} />
+      <Route path={"/animals"} component={AnimalsPage} />
       <Route path={"/:slug"} component={CategoryPage} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
