@@ -6,12 +6,14 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import CategoryPage from "./pages/CategoryPage";
+import LandscapePage from "./pages/LandscapePage";
 
 
 function Router() {
   return (
     <Switch>
       <Route path={"\\"} component={Home} />
+      <Route path={"/landscape"} component={LandscapePage} />
       <Route path={"/:slug"} component={CategoryPage} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
